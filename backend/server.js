@@ -20,16 +20,12 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-const whitelist = [process.env.FE_URL, "http://localhost:3000"].filter(Boolean);
 app.use(
     cors({
-        origin: (origin, callback) => {
-            if (!origin || whitelist.includes(origin)) {
-                callback(null, true);
-            } else {
-                callback(new Error(`Origin ${origin} not allowed by CORS`));
-            }
-        },
+        origin: [
+            "http://localhost:3000",
+            "https://strive-blog-sepia.vercel.app",
+        ],
         credentials: true,
     }),
 );
